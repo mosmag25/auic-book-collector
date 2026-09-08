@@ -7,6 +7,9 @@ It automatically navigates through book pages and chapters, collects their HTML 
 > **Note:** This is an unofficial community-made tool and is not affiliated with, endorsed by, or officially supported by AUIC or Alexandria University.
 
 ---
+## 🚀 Install
+
+[![Install with Violentmonkey](https://img.shields.io/badge/Install%20with-Violentmonkey-8f5cf6?style=for-the-badge&logo=violentmonkey&logoColor=white)](https://raw.githubusercontent.com/mosmag25/auic-book-collector/main/auic-book-collector.user.js)
 
 ## ✨ Features
 
