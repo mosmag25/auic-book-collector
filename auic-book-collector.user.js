@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AUIC Book Collector
 // @namespace    https://github.com/mosmag25/auic-book-collector
-// @version      1.1.0
+// @version      1.2.0
 // @description  Collect formatted AUIC book content
 // @match        https://auic.alexu.edu.eg/learning/books/*
 // @grant        none
@@ -69,6 +69,7 @@
     let pauseButton;
     let stopButton;
     let copyButton;
+    let downloadHtmlButton;
     let clearButton;
 
     let minimizeButton;
@@ -1120,6 +1121,124 @@ ${htmlBody}
 
 
     // =========================================================
+    // DOWNLOAD HTML
+    // =========================================================
+
+    function downloadCollectedHTML() {
+
+        if (!bookCollector.length) {
+
+            setStatus(
+                '❌ Nothing collected'
+            );
+
+            return;
+        }
+
+
+        try {
+
+            // ---------------------------------------------
+            // Build HTML body
+            // Keep the same collected page HTML and spacing
+            // used by Copy Collected.
+            // ---------------------------------------------
+
+            const htmlBody =
+                bookCollector
+                    .map((page, index) => {
+
+                        const gap =
+                            index <
+                            bookCollector.length - 1
+
+                                ? `
+                                    <p>
+                                        <br>
+                                        <br>
+                                    </p>
+                                  `
+
+                                : '';
+
+
+                        return `
+                            ${page.html}
+                            ${gap}
+                        `;
+
+                    })
+                    .join('');
+
+
+            // ---------------------------------------------
+            // Full HTML document
+            // ---------------------------------------------
+
+            const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+${htmlBody}
+</body>
+</html>
+`;
+
+
+            const blob =
+                new Blob(
+                    [fullHTML],
+                    {
+                        type: 'text/html;charset=utf-8'
+                    }
+                );
+
+
+            const url =
+                URL.createObjectURL(blob);
+
+            const link =
+                document.createElement('a');
+
+            link.href = url;
+            link.download =
+                `AUIC-Book-${chaptersCollected}-chapters-${pagesCollected}-pages.html`;
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            // Release the temporary object URL after the download starts.
+            setTimeout(
+                () => URL.revokeObjectURL(url),
+                1000
+            );
+
+
+            setStatus(
+                `💾 HTML downloaded — ${pagesCollected} pages`
+            );
+
+            console.log(
+                '✅ HTML downloaded successfully'
+            );
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            setStatus(
+                `❌ HTML download failed: ${error.message}`
+            );
+        }
+    }
+
+
+    // =========================================================
     // CLEAR
     // =========================================================
 
@@ -1529,6 +1648,25 @@ ${htmlBody}
 
 
             <button
+                id="auic-download-html"
+                disabled
+                style="
+                    width:100%;
+                    padding:9px;
+                    margin-bottom:6px;
+                    border:none;
+                    border-radius:7px;
+                    background:#6a4fb3;
+                    color:white;
+                    font-weight:bold;
+                    cursor:pointer;
+                "
+            >
+                💾 Download HTML
+            </button>
+
+
+            <button
                 id="auic-clear"
                 style="
                     width:100%;
@@ -1693,6 +1831,11 @@ ${htmlBody}
         copyButton =
             panel.querySelector(
                 '#auic-copy'
+            );
+
+        downloadHtmlButton =
+            panel.querySelector(
+                '#auic-download-html'
             );
 
         clearButton =
@@ -2020,6 +2163,12 @@ ${htmlBody}
         };
 
 
+        downloadHtmlButton.onclick = () => {
+
+            downloadCollectedHTML();
+        };
+
+
         clearButton.onclick = () => {
 
             clearCollected();
@@ -2241,6 +2390,9 @@ ${htmlBody}
         copyButton.disabled =
             bookCollector.length === 0;
 
+        downloadHtmlButton.disabled =
+            bookCollector.length === 0;
+
 
         clearButton.disabled =
             isRunning;
@@ -2275,6 +2427,11 @@ ${htmlBody}
 
         copyButton.style.opacity =
             copyButton.disabled
+                ? '0.5'
+                : '1';
+
+        downloadHtmlButton.style.opacity =
+            downloadHtmlButton.disabled
                 ? '0.5'
                 : '1';
 
