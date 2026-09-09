@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         AUIC Book Collector
-// @namespace    https://github.com/YOUR-USERNAME/auic-book-collector
-// @version      1.0.0
+// @namespace    https://github.com/mosmag25/auic-book-collector
+// @version      1.1.0
 // @description  Collect formatted AUIC book content
 // @match        https://auic.alexu.edu.eg/learning/books/*
 // @grant        none
 // @run-at       document-idle
 // @license      GPL-3.0-or-later
+// @updateURL    https://raw.githubusercontent.com/mosmag25/auic-book-collector/refs/heads/main/auic-book-collector.user.js
+// @downloadURL  https://raw.githubusercontent.com/mosmag25/auic-book-collector/refs/heads/main/auic-book-collector.user.js
 // ==/UserScript==
 
 (() => {
@@ -68,6 +70,10 @@
     let stopButton;
     let copyButton;
     let clearButton;
+
+    let minimizeButton;
+    let panelBody;
+    let isMinimized = false;
 
 
     // =========================================================
@@ -1173,6 +1179,9 @@ ${htmlBody}
                 id="auic-drag-header"
                 style="
                     cursor:move;
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
                     font-size:18px;
                     font-weight:bold;
                     margin-bottom:10px;
@@ -1180,7 +1189,27 @@ ${htmlBody}
                     border-bottom:1px solid #333;
                 "
             >
-                📚 AUIC Book Collector
+                <span id="auic-title">📚 AUIC Book Collector</span>
+
+                <button
+                    id="auic-minimize"
+                    title="Minimize"
+                    style="
+                        width:28px;
+                        height:28px;
+                        padding:0;
+                        border:none;
+                        border-radius:6px;
+                        background:#333;
+                        color:white;
+                        cursor:pointer;
+                        font-size:18px;
+                        line-height:1;
+                        flex-shrink:0;
+                    "
+                >
+                    −
+                </button>
             </div>
 
 
@@ -1516,6 +1545,16 @@ ${htmlBody}
             </button>
         `;
 
+        // Keep the header visible while minimizing the rest of the panel.
+        const headerElement = panel.querySelector('#auic-drag-header');
+        panelBody = document.createElement('div');
+
+        while (headerElement.nextSibling) {
+            panelBody.appendChild(headerElement.nextSibling);
+        }
+
+        panel.appendChild(panelBody);
+
 
         // -----------------------------------------------------
         // Panel styling
@@ -1661,6 +1700,11 @@ ${htmlBody}
                 '#auic-clear'
             );
 
+        minimizeButton =
+            panel.querySelector(
+                '#auic-minimize'
+            );
+
 
         // =====================================================
         // CHAPTER LIMIT EVENTS
@@ -1738,6 +1782,131 @@ ${htmlBody}
                 setNumberMode();
             } else {
                 setAllMode();
+            }
+        };
+
+
+        // =====================================================
+        // MINIMIZE / RESTORE
+        // =====================================================
+
+        minimizeButton.onclick = (event) => {
+
+            event.stopPropagation();
+
+            isMinimized =
+                !isMinimized;
+
+
+            if (isMinimized) {
+
+                panelBody.style.display =
+                    'none';
+
+                panel.style.width =
+                    '44px';
+
+                panel.style.padding =
+                    '0';
+
+                panel.style.borderRadius =
+                    '10px';
+
+                headerElement.style.marginBottom =
+                    '0';
+
+                headerElement.style.padding =
+                    '0';
+
+                headerElement.style.borderBottom =
+                    'none';
+
+                headerElement.style.width =
+                    '44px';
+
+                headerElement.style.height =
+                    '44px';
+
+                headerElement.style.justifyContent =
+                    'center';
+
+                headerElement.style.cursor =
+                    'move';
+
+                panel.querySelector(
+                    '#auic-title'
+                ).style.display =
+                    'none';
+
+                minimizeButton.textContent =
+                    '📚';
+
+                minimizeButton.title =
+                    'Restore';
+
+                minimizeButton.style.width =
+                    '44px';
+
+                minimizeButton.style.height =
+                    '44px';
+
+                minimizeButton.style.background =
+                    'transparent';
+
+            } else {
+
+                panelBody.style.display =
+                    'block';
+
+                panel.style.width =
+                    '250px';
+
+                panel.style.padding =
+                    '14px';
+
+                panel.style.borderRadius =
+                    '12px';
+
+                headerElement.style.marginBottom =
+                    '10px';
+
+                headerElement.style.paddingBottom =
+                    '8px';
+
+                headerElement.style.padding =
+                    '';
+
+                headerElement.style.borderBottom =
+                    '1px solid #333';
+
+                headerElement.style.width =
+                    '';
+
+                headerElement.style.height =
+                    '';
+
+                headerElement.style.justifyContent =
+                    'space-between';
+
+                panel.querySelector(
+                    '#auic-title'
+                ).style.display =
+                    '';
+
+                minimizeButton.textContent =
+                    '−';
+
+                minimizeButton.title =
+                    'Minimize';
+
+                minimizeButton.style.width =
+                    '28px';
+
+                minimizeButton.style.height =
+                    '28px';
+
+                minimizeButton.style.background =
+                    '#333';
             }
         };
 
@@ -1890,6 +2059,13 @@ ${htmlBody}
 
                 if (
                     event.button !== 0
+                ) {
+                    return;
+                }
+
+                // Let the Minimize button receive its normal click event.
+                if (
+                    event.target.closest('#auic-minimize')
                 ) {
                     return;
                 }
