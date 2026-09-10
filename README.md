@@ -254,18 +254,6 @@ The author is not responsible for misuse of the software or for any consequences
 
 ---
 
-## Version History
-
-### 1.2.0
-- Added **Download HTML** button.
-
-### 1.1.0
-- Added **Minimize** button.
-
-### 1.0.0
-- Initial release.
----
-
 ## 📜 License
 
 This project is licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**.
@@ -283,8 +271,13 @@ See the [`LICENSE`](LICENSE) file for the complete license text.
 
 ---
 
-## 📦 Version
+## Version History
 
-**v1.0.0**
+### 1.2.0
+- Added **Download HTML** button.
 
-Initial public release.
+### 1.1.0
+- Added **Minimize** button.
+
+### 1.0.0
+- Initial release.
