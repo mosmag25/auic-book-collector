@@ -13,22 +13,20 @@ It automatically navigates through book pages and chapters, collects their HTML 
 
 ## ✨ Features
 
-* 📖 Automatically collects multiple book pages
-* 📚 Automatically moves between chapters
-* 🎨 Preserves HTML formatting
-* 🖼️ Preserves images
-* 📋 Copies collected content as formatted HTML
-* ⏸️ Pause / Resume
-* ⏹️ Stop safely
-* 🗑️ Clear collected content
-* 🔢 Choose how many chapters to collect
-* ♾️ Collect all available chapters
-* ⏱️ Configurable navigation delay
-* 🔍 Configurable page-change check interval
-* 🛡️ Configurable maximum wait timeout
-* 📊 Displays current chapter and page progress
-* 📈 Overall progress indicator
-* 🖱️ Draggable control panel
+- Collect one or more chapters automatically.
+- Collect all remaining chapters using **ALL** mode.
+- Navigate through all pages automatically.
+- Pause and resume collection.
+- Stop collection at any time while keeping already collected pages.
+- Clear collected data and start a new run.
+- Adjustable navigation delay.
+- Adjustable page-change check interval.
+- Adjustable maximum wait time.
+- Draggable interface.
+- Minimize the interface into a small draggable 📚 button.
+- **Copy Collected** — copies the collected content with its HTML formatting and images.
+- **Download HTML** — downloads all collected content as a standalone `.html` file that can be opened in Word or any browser.
+
 
 ---
 
@@ -63,8 +61,17 @@ You can also create a new Violentmonkey script manually and paste the contents o
 9. Use **Pause** if the website becomes slow or starts returning temporary errors.
 10. Use **Resume** to continue from the current position.
 11. Use **Stop** to safely stop the current collection.
-12. Click **Copy Collected** when you are finished.
-13. Paste the result into Microsoft Word.
+12. After collecting, you can use:
+   - **Copy Collected** to copy the collected book content.
+   - **Download HTML** to save the collected content as an `.html` file.
+
+### Copying to Microsoft Word
+
+When using **Copy Collected** and pasting into Microsoft Word, choose:
+
+**Keep Source Formatting**
+
+This allows Word to preserve the source formatting as much as possible.
 
 ---
 
@@ -245,6 +252,18 @@ Use this software responsibly and comply with:
 
 The author is not responsible for misuse of the software or for any consequences resulting from its use.
 
+---
+
+## Version History
+
+### 1.2.0
+- Added **Download HTML** button.
+
+### 1.1.0
+- Added **Minimize** button.
+
+### 1.0.0
+- Initial release.
 ---
 
 ## 📜 License
