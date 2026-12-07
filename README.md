@@ -273,6 +273,14 @@ See the [`LICENSE`](LICENSE) file for the complete license text.
 
 ## Version History
 
+### 2.0.0
+- Updated DOM selectors and navigation logic for the redesigned AUIC portal (**Folio** reader).
+- Added semantic HTML conversion for Folio pages (clean headings, paragraphs, bold/italic/underline, RTL/LTR support, and horizontal rules) for better Microsoft Word compatibility.
+- Automatically excludes reader watermarks and overlay credits from collected content.
+- Added lazy-loaded image waiting (`data-src-state="ready"`) before capturing each page.
+- Improved end-of-chapter and end-of-book detection without relying solely on disabled button states.
+- Added language-independent navigation selectors and resilient fallbacks.
+
 ### 1.2.0
 - Added **Download HTML** button.
 
